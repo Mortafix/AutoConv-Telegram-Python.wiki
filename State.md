@@ -23,6 +23,7 @@ State(
 - `back_button`: text for back button. _False_ if you have a default button (defined in the Conversation) and you don't want it in this State.
 - `kwargs`: kwargs with every parameters you need from Telegram API _sendMessage_.
 
+### Add Keyboard
 ```python
 # callback handler
 State.add_keyboard(
@@ -35,6 +36,7 @@ State.add_keyboard(
 - `size`: size for each row of the keyboard.
 - `max_row`: max number of buttons in a row, ignored if size is specified.
 
+### Add Text
 ```python
 # text handler
 State.add_text(
@@ -45,6 +47,7 @@ State.add_text(
 - `regex`: regex for input text.
 - `error_message`: error message when regex fails.
 
+### Add Action
 ```python
 # function to execute in this state
 State.add_action(
@@ -53,6 +56,7 @@ State.add_action(
 ```
 - `function`: function must take one parameter (`TelegramData` object). It can return a `str`, repleacing 3 `@` (`@@@`) in the message. Called when its state is reached.
 
+### Add Dynamic Keyboard
 ```python
 # function to create dynamic keyboard
 State.add_dynamic_keyboard(
@@ -63,6 +67,7 @@ State.add_dynamic_keyboard(
 - `function`: function must take one parameter (`TelegramData` object). It must return a keyboard. Called when its state is reached.
 - `max_row`: max number of buttons in a row.
 
+### Add Custom Keyboard
 ```python
 # function to create custom keyboard
 State.add_custom_keyboard(
@@ -71,6 +76,7 @@ State.add_custom_keyboard(
 ```
 - `function`: function must take one parameter (`TelegramData` object). It must return a list of _InlineKeyboardButton_. Called when its state is reached and it override the dynamic keyboard.
 
+### Add Dynamic Routes
 ```python
 # function to create dynamic routes
 State.add_dynamic_routes(
@@ -79,6 +85,7 @@ State.add_dynamic_routes(
 ```
 - `function`: function must take one parameter (`TelegramData` object). It must return a triplet (routes,default,back) [see `Conversation.add_routes()` to better understanding]. Suggested to use in combo with _dynamic keyboard_. Called when its state is reached.
 
+### Add Dynamic List
 ```python
 # function to create dynamic list
 State.add_dynamic_list(
@@ -98,6 +105,7 @@ State.add_dynamic_list(
 - `max_row`: max number of buttons in a row.
 - `labels`: function must take one parameter (`TelegramData` object). Combined with `all_elements = True`, it must return a list of string in order to change buttons labels. Called when its state is reached.
 
+### Add Custom Handler
 ```python
 # function to create a custom handler
 State.add_custom_handler(
@@ -108,6 +116,7 @@ State.add_custom_handler(
 - `handler`: function must take one parameter (`TelegramData` object). It must return an hashable value used to get to next state (by routes) or None if the handler fails.
 - `error_message`: error message when handler fails.
 
+### Set Long Task
 ```python
 # function to set a long task
 State.set_long_task(
@@ -116,6 +125,7 @@ State.set_long_task(
 ```
 - `text`: text for a message that will be sent before the main one (for long task).
 
+### Add Refresh Auth
 ```python
 # function that return a new list of authorized users
 State.add_refresh_auth(
