@@ -17,6 +17,7 @@ Conversation(
 - `end_state`: final state of the conversation.
 - `fallback_state`: fallback handler state of the conversation (if defined, the conversation handle an error in this state).
 
+### Add Routes
 ```python
 # define the routes for a state in the conversation (automatically added to conversation)
 Conversation.add_routes(
@@ -31,24 +32,7 @@ Conversation.add_routes(
 - `default`: default route if value isn't in ruotes.
 - `back`: route to go when the back button is pressed, if exists. If the state isn't specified and the starting state has a back button, it'll go to back the previous state.
 
-```python
-# get a states by name in the conversation
-Conversation.get_state(
-    state_name: str
-)
-```
-- `state_name`: a state name to search in the conversation.
-
-```python
-# define a list of users able to access this conversation and an optional fallback State
-Conversation.add_authorized_users(
-    users_list: Sequence[int],
-    no_auth_state: State
-)
-```
-- `users_list`: list of users (Telegram ID) able to access the conversation.
-- `no_auth_state`: state in which unauthorized users end up.
-
+### Set Defaults
 ```python
 # Define default values, a function applied to text and a back button for every States in the conversation
 Conversation.set_defaults(
@@ -60,3 +44,23 @@ Conversation.set_defaults(
 - `params`: kwargs with every parameters you need from Telegram API _sendMessage_.
 - `function`: default function applied to every State text.
 - `back_button`: default back button for every State.
+
+### Add Authorized Users
+```python
+# define a list of users able to access this conversation and an optional fallback State
+Conversation.add_authorized_users(
+    users_list: Sequence[int],
+    no_auth_state: State
+)
+```
+- `users_list`: list of users (Telegram ID) able to access the conversation.
+- `no_auth_state`: state in which unauthorized users end up.
+
+### Get State
+```python
+# get a states by name in the conversation
+Conversation.get_state(
+    state_name: str
+)
+```
+- `state_name`: a state name to search in the conversation.
