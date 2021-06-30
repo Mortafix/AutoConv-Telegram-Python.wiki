@@ -6,6 +6,7 @@ In addition, you can set a fallback _State_ in case of errors and an authorized 
 With the `add_routes` function you will set the routes (connections) for a _State_: **routes** define where a _State_ will go (map the index with the index of the keyboard buttons), a **default** _State_ to go in all other cases and a **back** _State_ for the back button.
 
 # Doc
+> Usage example: [conversation.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/conversation.py)
 ```python
 Conversation(
     start_state: State,
@@ -18,6 +19,7 @@ Conversation(
 - `fallback_state`: fallback handler state of the conversation (if defined, the conversation handle an error in this state).
 
 ### Add Routes
+> Usage example: [conversation.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/conversation.py)
 ```python
 # define the routes for a state in the conversation (automatically added to conversation)
 Conversation.add_routes(
@@ -33,6 +35,7 @@ Conversation.add_routes(
 - `back`: route to go when the back button is pressed, if exists. If the state isn't specified and the starting state has a back button, it'll go to back the previous state.
 
 ### Set Defaults
+> Usage example: [defaults.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/defaults.py)
 ```python
 # define default values, a function applied to text and a back button for every States in the conversation
 Conversation.set_defaults(
@@ -46,6 +49,7 @@ Conversation.set_defaults(
 - `back_button`: default back button for every State.
 
 ### Add Authorized Users
+> Usage example: [authorization.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/authorization.py)
 ```python
 # define a list of users able to access this conversation and an optional fallback State
 Conversation.add_authorized_users(
