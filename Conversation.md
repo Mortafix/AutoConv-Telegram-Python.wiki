@@ -34,7 +34,7 @@ Conversation.add_routes(
 
 ### Set Defaults
 ```python
-# Define default values, a function applied to text and a back button for every States in the conversation
+# define default values, a function applied to text and a back button for every States in the conversation
 Conversation.set_defaults(
     params: Optional[dict] = None,
     func: Optional[Callable] = None,
