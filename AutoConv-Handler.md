@@ -16,6 +16,7 @@ AutoConvHandler(
 - `conversation`: conversation to handle.
 - `telegram_state_name`: Telegram state name to handle callback, text and other things.
 
+### Manage Conversation
 ```python
 # manage conversation with update and context
 AutoConvHandler.manage_conversation(
@@ -27,6 +28,7 @@ AutoConvHandler.manage_conversation(
 - `update`,`context`: from telegram bot function.
 - `delete_first`: if you want to delete the user message that trigger this handler.
 
+### Restart
 ```python
 # restart the conversation to initial configuration
 AutoConvHandler.restart(
@@ -36,6 +38,7 @@ AutoConvHandler.restart(
 ```
 - `update`,`context`: from telegram bot function.
 
+### Force State
 ```python
 # force a state in the conversation
 AutoConvHandler.force_state(
