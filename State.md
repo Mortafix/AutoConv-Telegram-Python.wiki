@@ -7,6 +7,17 @@ In a _State_ you have a **keyboard** (will result in a grid of button) and an **
 You can also define a **dynamic keyboard** (different keyboard in a single _State_, based on what you want) or a **custom keyboard** (for advanced user).  
 In alternative, you can set a **text** handler in the _State_, if you want the user to write (or a custom handler for video, photo, ...)
 
+### Dynamic
+When a _State_ has different *dynamic elements* to compute, it will compute them when its state is reached.  
+Following, the *order* in which all the dynamic elements are computed:
+1. `action`: function of [add_action](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-action)
+2. `routes`: function of [add_dynamic_routes](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-routes)
+3. `keyboard`: function of [add_dynamic_keyboard](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-keyboard)
+4. `list`: function of [add_dynamic_list](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-list)
+5. `auth`: function of [add_refresh_auth](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-refresh-auth)
+
+> The _custom keybord_ overrides the _dynamic keyboard_ (if both are specified) and it's in the same order position.
+
 # Doc
 ```python
 State(
