@@ -24,6 +24,7 @@ State(
 - `kwargs`: kwargs with every parameters you need from Telegram API _sendMessage_.
 
 ### Add Keyboard
+> Usage example: [keyboards.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/keyboards.py)
 ```python
 # callback handler
 State.add_keyboard(
@@ -37,6 +38,7 @@ State.add_keyboard(
 - `max_row`: max number of buttons in a row, ignored if size is specified.
 
 ### Add Text
+> Usage example: [actions.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/actions.py)
 ```python
 # text handler
 State.add_text(
@@ -48,6 +50,7 @@ State.add_text(
 - `error_message`: error message when regex fails.
 
 ### Add Action
+> Usage example: [actions.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/actions.py)
 ```python
 # function to execute in this state
 State.add_action(
@@ -57,6 +60,7 @@ State.add_action(
 - `function`: function must take one parameter (`TelegramData` object). It can return a `str`, repleacing 3 `@` (`@@@`) in the message. Called when its state is reached.
 
 ### Add Dynamic Keyboard
+> Usage example: [keyboards.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/keyboards.py)
 ```python
 # function to create dynamic keyboard
 State.add_dynamic_keyboard(
@@ -68,6 +72,7 @@ State.add_dynamic_keyboard(
 - `max_row`: max number of buttons in a row.
 
 ### Add Custom Keyboard
+> Usage example: [keyboards.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/keyboards.py)
 ```python
 # function to create custom keyboard
 State.add_custom_keyboard(
@@ -77,6 +82,7 @@ State.add_custom_keyboard(
 - `function`: function must take one parameter (`TelegramData` object). It must return a list of _InlineKeyboardButton_. Called when its state is reached and it override the dynamic keyboard.
 
 ### Add Dynamic Routes
+> Usage example: [keyboards.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/keyboards.py)
 ```python
 # function to create dynamic routes
 State.add_dynamic_routes(
@@ -86,6 +92,7 @@ State.add_dynamic_routes(
 - `function`: function must take one parameter (`TelegramData` object). It must return a triplet (routes,default,back) [see `Conversation.add_routes()` to better understanding]. Suggested to use in combo with _dynamic keyboard_. Called when its state is reached.
 
 ### Add Dynamic List
+> Usage example: [dynamic_list.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/dynamic_list.py)
 ```python
 # function to create dynamic list
 State.add_dynamic_list(
@@ -106,6 +113,7 @@ State.add_dynamic_list(
 - `labels`: function must take one parameter (`TelegramData` object). Combined with `all_elements = True`, it must return a list of string in order to change buttons labels. Called when its state is reached.
 
 ### Add Custom Handler
+> Usage example: [handlers.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/handlers.py)
 ```python
 # function to create a custom handler
 State.add_custom_handler(
@@ -117,6 +125,7 @@ State.add_custom_handler(
 - `error_message`: error message when handler fails.
 
 ### Set Long Task
+> Usage example: [actions.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/actions.py)
 ```python
 # function to set a long task
 State.set_long_task(
@@ -126,6 +135,7 @@ State.set_long_task(
 - `text`: text for a message that will be sent before the main one (for long task).
 
 ### Add Refresh Auth
+> Usage example: [authorization.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/authorization.py)
 ```python
 # function that return a new list of authorized users
 State.add_refresh_auth(
