@@ -11,12 +11,14 @@ With the `add_routes` function you will set the routes (connections) for a _Stat
 Conversation(
     start_state: State,
     end_state: Optional[State] = None,
-    fallback_state: Optional[State] = None
+    fallback_state: Optional[State] = None,
+    state_messages: Optional[Union[str, Mapping[str, str]]] = None
 )
 ```
 - `start_state`: first state of the conversation.
 - `end_state`: final state of the conversation.
 - `fallback_state`: fallback handler state of the conversation (if defined, the conversation handle an error in this state).
+- `state_messages`: a dictionary (can be a file JSON, YAML or TOML) with text messages for states in the conversation. Check the [Text Guide](#) for more info.
 
 ### Add Routes
 > Usage example: [conversation.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/conversation.py)
