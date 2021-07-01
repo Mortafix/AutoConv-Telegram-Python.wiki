@@ -140,7 +140,7 @@ State.add_custom_handler(
 ```python
 # function to set a long task
 State.set_long_task(
-    self, text: str
+    text: str
 )
 ```
 - `text`: text for a message that will be sent before the main one (for long task).
@@ -150,7 +150,17 @@ State.set_long_task(
 ```python
 # function that return a new list of authorized users
 State.add_refresh_auth(
-    self, func: Callable
+    func: Callable
 )
 ```
 - `func`: function must take one parameter (`TelegramData` object). It must return a list of Telegram ids. Called when its state is reached.
+
+### Add Operation Buttons
+> Usage example: [keyboards.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/keyboards.py)
+```python
+# Add functions for keyboard buttons, performed without changing the state
+State.add_operation_buttons(
+        operations: Union[Sequence[Callable], Mapping[int, Callable]]
+    ):
+```
+- `operations`: functions called in the State when the button is pressed. The state remain the same. Indexes in the dictionary refer to buttons position. 
