@@ -1,5 +1,6 @@
 You can specified the message for every state in a dictionary or in an external file (suggested).  
 Following, you can find an example for every method supported.
+> Check out this example: [texts.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/texts.py)
 
 ## Example of usage
 Given these simple states:
