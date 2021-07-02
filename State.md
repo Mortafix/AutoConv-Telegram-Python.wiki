@@ -113,15 +113,22 @@ State.add_dynamic_list(
     right_button: str = '>',
     all_elements: bool = False,
     labels: Optional[Callable] = None,
-    max_row: int = 4
+    max_row: int = 4,
+    preserve_index: bool = False,
 )
 ```
 - `function`: function must take one parameter (`TelegramData` object). It must return a list of element. Called when its state is reached.
 - `start`: starting position in the list.
 - `left_button`,`right_button`: button labels to move in the list.
 - `all_elements`: if you want to have all the elements in the list as buttons.
-- `max_row`: max number of buttons in a row.
 - `labels`: function must take one parameter (`TelegramData` object). Combined with `all_elements = True`, it must return a list of string in order to change buttons labels. Called when its state is reached.
+- `max_row`: max number of buttons in a row.
+- `preserve_index`: store the last index of the dynamic list, if the state is reached again, it will start from that index. Basically, a dynamic `start`.
+
+You can access the list in the `TelegramData.udata`, you can find useful attributes:
+- `list`: the list itself.
+- `list_i`: current index of the list.
+- `list_el`: current element (equals to `list[list_i]`).
 
 ### Add Custom Handler
 > Usage example: [handlers.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/handlers.py)
