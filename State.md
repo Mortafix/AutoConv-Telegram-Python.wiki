@@ -60,6 +60,16 @@ State.add_text(
 - `regex`: regex for input text.
 - `error_message`: error message when regex fails.
 
+### Add Dynamic Text
+> Usage example: [actions.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/actions.py)
+```python
+# function to create custom regex and error message
+State.add_dynamic_text(
+    function: Callable
+)
+```
+- `function`: function must take one parameter (`TelegramData` object). It must return a regex (optional with None) and a message (optional with None), this function need to be exhaustive in order to work (defined for every case). Called when its state is reached.
+
 ### Add Action
 > Usage example: [actions.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/actions.py)
 ```python
