@@ -11,10 +11,11 @@ In alternative, you can set a **text** handler in the _State_, if you want the u
 When a _State_ has different *dynamic elements* to compute, it will compute them when its state is reached.  
 Following, the *order* in which all the dynamic elements are computed:
 1. `action`: function of [add_action](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-action)
-2. `routes`: function of [add_dynamic_routes](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-routes)
-3. `keyboard`: function of [add_dynamic_keyboard](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-keyboard)
-4. `list`: function of [add_dynamic_list](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-list)
-5. `auth`: function of [add_refresh_auth](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-refresh-auth)
+2. `text`: function of [add_dynamic_text](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-text)
+3. `routes`: function of [add_dynamic_routes](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-routes)
+4. `keyboard`: function of [add_dynamic_keyboard](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-keyboard)
+5. `list`: function of [add_dynamic_list](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-dynamic-list)
+6. `auth`: function of [add_refresh_auth](https://github.com/Mortafix/AutoConv-Telegram-Python/wiki/State#add-refresh-auth)
 
 > The _custom keybord_ overrides the _dynamic keyboard_ (if both are specified) and it's in the same order position.
 
@@ -28,11 +29,11 @@ State(
     **kwargs
 )
 ```
-- `state_name`: state name (and key for data dictionary).
-- `state_text`: message you want to print in that state.
-- `data_type`: data type, default or custom.
+- `state_name`: state name (and key in `user_data.data` dictionary).
+- `state_text`: text to send in the message.
+- `data_type`: data type, can be custom.
 - `back_button`: text for back button. _False_ if you have a default button (defined in the Conversation) and you don't want it in this State.
-- `kwargs`: kwargs with every parameters you need from Telegram API _sendMessage_.
+- `kwargs`: parameters you need from Telegram API `sendMessage`.
 
 ### Add Keyboard
 > Usage example: [keyboards.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/keyboards.py)
@@ -44,7 +45,7 @@ State.add_keyboard(
     max_row: int = 3
 )
 ```
-- `keyboard`: inline keyboard. Can be a dict (with custom value as key) or a list/tuple (default int value as key).
+- `keyboard`: inline keyboard. Can be a dict (with different int as key) or a list/tuple (default increasing int value as key).
 - `size`: size for each row of the keyboard.
 - `max_row`: max number of buttons in a row, ignored if size is specified.
 
