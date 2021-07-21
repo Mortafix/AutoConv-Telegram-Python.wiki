@@ -51,3 +51,44 @@ AutoConvHandler.force_state(
 ```
 - `state`: force the conversation to a specific state.
 - `update`: from telegram bot function.
+
+### Set Timed Function
+> Usage example: [async.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/async.py)
+```python
+# set an async function
+AutoConvHandler.set_timed_function(
+    seconds: int,
+    state: Union[State, str] = None,
+    function: Callable = None
+)
+```
+- `seconds`: seconds to wait before the function is called.
+- `state`: forced state when the function ends, if specified.
+- `function`: function must take one parameter (TelegramData object). It will called after waiting `seconds`, if specified.
+
+### Stop Timed Function
+> Usage example: [async.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/async.py)
+```python
+# stop an async function
+AutoConvHandler.stop_timed_function(
+    state: Union[State, str] = None,
+    function: Callable = None
+)
+```
+- `state`: name or State specified in `set_timed_function`.
+- `function`: function specified in `set_timed_function`.
+> If both are specified, name has the priority.
+
+### Send Autodestroy Message
+> Usage example: [async.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/async.py)
+```python
+# send a message that will auto destroy itself after some seconds
+AutoConvHandler.send_autodestroy_message(
+    msg: str,
+    seconds: int,
+    **kwargs
+)
+```
+- `msg`: text to send in the message.
+- `seconds`: after `seconds` the message will auto destroy itself.
+- `kwargs`: parameters you need from Telegram API `sendMessage`.
