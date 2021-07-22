@@ -23,7 +23,7 @@ Following, the *order* in which all the dynamic elements are computed:
 ```python
 State(
     state_name: str,
-    state_text: str,
+    state_text: str = "@@@",
     data_type: Callable = int,
     back_button: Optional[Union[bool, str]] = None,
     **kwargs
