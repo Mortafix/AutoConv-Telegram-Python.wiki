@@ -6,6 +6,7 @@ With all the parameters (specified below) you will have access to every Telegram
 
 # Doc
 ### Attributes
+- `autoconv`: Autoconv instance.
 - `update`,`context`: Telegram update and context.
 - `telegram_id`: Telegram ID of the user.
 - `udata`: `context.user_data` of the user.
