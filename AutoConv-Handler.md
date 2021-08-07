@@ -51,6 +51,7 @@ AutoConvHandler.force_state(
 ```
 - `state`: force the conversation to a specific state.
 - `update`: from telegram bot function.
+> You can use `force_state` in action and operation buttons too, check out this example [actions.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/actions.py#L83-L92).
 
 ### Set Timed Function
 > Usage example: [async.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/async.py)
