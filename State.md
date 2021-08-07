@@ -80,6 +80,7 @@ State.add_action(
 )
 ```
 - `function`: function must take one parameter (`TelegramData` object). It can return a `str`, repleacing 3 `@` (`@@@`) in the message. Called when its state is reached.
+> If you want to prevent AutoConv to continue in a state, you can use the `TelegramData.autoconv.EXIT_SIGNAL`. Check out this example, [actions.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/actions.py#L83-L92).
 
 ### Add Dynamic Keyboard
 > Usage example: [keyboards.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/keyboards.py)
