@@ -18,6 +18,7 @@ With all the parameters (specified below) you will have access to every Telegram
 ## Functions
 
 ### Save
+> Usage example: [tdata.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/tdata.py)
 ```python
 # save key:values in context.user_data, works as Dict.update
 TelegramData.save(
@@ -28,6 +29,7 @@ TelegramData.save(
 - `args` e `kwargs`: it works as [Dict.update()](https://docs.python.org/release/3.9.6/library/stdtypes.html?#dict.update).
 
 ### Add
+> Usage example: [tdata.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/tdata.py)
 ```python
 # add a value to an existing key in context.user_data
 TelegramData.add(
@@ -40,6 +42,7 @@ TelegramData.add(
 - It returns the value after the operation
 
 ### Get or Set
+> Usage example: [tdata.py](https://github.com/Mortafix/AutoConv-Telegram-Python/blob/master/examples/tdata.py)
 ```python
 TelegramData.get_or_set(
     key: str,
