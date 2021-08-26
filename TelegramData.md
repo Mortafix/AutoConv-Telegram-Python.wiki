@@ -14,3 +14,38 @@ With all the parameters (specified below) you will have access to every Telegram
 - `message`: message info, if possibile, of the user.
 - `exception`: last Python exception occurred.
 - `users`: list of current authorized users.
+
+## Functions
+
+### Save
+```python
+# save key:values in context.user_data, works as Dict.update
+TelegramData.save(
+    *args,
+    **kwargs
+)
+```
+- `args` e `kwargs`: it works as [Dict.update()](https://docs.python.org/release/3.9.6/library/stdtypes.html?#dict.update).
+
+### Add
+```python
+# add a value to an existing key in context.user_data
+TelegramData.add(
+    key: str,
+    value: Any
+) → Any
+```
+- `key`: key in `context.user_data` dictionary
+- `value`: value to add to the corresponding value in dictionary (need to be compatible with `+` operator)
+- It returns the value after the operation
+
+### Get or Set
+```python
+TelegramData.get_or_set(
+    key: str,
+    set_value: Any
+) → Any
+```
+- `key`: key in `context.user_data` dictionary
+- `set_value`: value to set if `key` doesn't exist in dictionary
+- It returns the value in dictionary after the operation
